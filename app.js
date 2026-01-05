@@ -1,4 +1,4 @@
-const API = "http://192.168.31.79:8000/data";
+const API = "https://rickandmortyapi.com/api/character";
 const container = document.getElementById("cards");
 const getPersons = async () => {
   try {
@@ -6,11 +6,11 @@ const getPersons = async () => {
     const data = await response.json();
     console.log(data);
     container.innerHTML = ""; 
-    data.map((person)=>{
+    data.results.map((person)=>{
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
-        <img src="./images/profile.png" alt="profile">
+        <img src=${person.image} alt=${person.name}>
         <h2>${person.name}</h2>
         <p>${person.age}</p>
       `;
